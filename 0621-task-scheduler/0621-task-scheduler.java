@@ -17,14 +17,15 @@ class Solution {
         }
 
         Queue< int[] > q = new LinkedList<>();
-
         int time = 0;
+
         while (!pq.isEmpty() || !q.isEmpty()) {
             time++;
 
             if (!q.isEmpty() && q.peek()[1] == time) {
                 pq.offer(q.poll()[0]);
             }
+
 
             if (!pq.isEmpty()) {
                 int freq = pq.poll();
