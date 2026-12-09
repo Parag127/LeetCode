@@ -16,62 +16,59 @@
 class Solution {
     public List<List<Integer>> verticalTraversal(TreeNode root) {
         if (root == null) return new ArrayList<>();
-        TreeMap<Integer, TreeMap<Integer, PriorityQueue<TreeNode>>> map = new TreeMap<>();
-        Queue<Pair> q = new LinkedList<>();
+        
+        TreeMap<Integer, TreeMap<Integer, PriorityQueue<Integer>>> map = new TreeMap<>();
 
-        q.offer(new Pair(root, 0, 0));
+        Queue<Pair> q = new LinkedList<>();
+        q.offer(new Pair (root, 0, 0));
 
         while (!q.isEmpty()) {
             Pair p = q.poll();
-            int col = p.col;
-            int row = p.row;
+
             TreeNode node = p.node;
+            int row = p.row;
+            int col = p.col;
 
-            if (!map.containsKey(col)) {
-                map.put(col, new TreeMap<>());
-            }
+            map.putIfAbsent(col, new TreeMap<>());
+            map.get(col).putIfAbsent(row, new PriorityQueue<>());
+            map.get(col).get(row).add(node.val);
 
-            if (!map.get(col).containsKey(row)) {
-                map.get(col).put(row, new PriorityQueue<>(
-                    (a, b) -> Integer.compare(a.val, b.val)
-                ));
-            }
-
-            map.get(col).get(row).offer(node);
-            
             if (node.left != null) {
-                q.offer(new Pair (node.left, col - 1, row + 1));
+                q.offer(new Pair(node.left, row + 1, col - 1));
             }
 
             if (node.right != null) {
-                q.offer(new Pair (node.right, col + 1, row + 1));
+                q.offer(new Pair(node.right, row + 1, col + 1));
             }
         }
 
         List<List<Integer>> list = new ArrayList<>();
-        for (TreeMap<Integer, PriorityQueue<TreeNode>> rowMap : map.values()) {
-            List<Integer> res = new ArrayList<>();
 
-            for (PriorityQueue<TreeNode> colMap : rowMap.values()) {
-                while (!colMap.isEmpty()) {
-                    res.add(colMap.poll().val);
+        for (TreeMap<Integer, PriorityQueue<Integer>> rows: map.values()) {
+            List<Integer> arr = new ArrayList<>();
+
+            for (PriorityQueue<Integer> nodes : rows.values()) {
+
+                while (!nodes.isEmpty()) {
+                    arr.add(nodes.poll());
                 }
             }
-            list.add(new ArrayList<>(res));
+
+            list.add(new ArrayList<>(arr));
         }
 
-        return list;
+        return list; 
     }
 
     class Pair {
         TreeNode node;
-        int col;
         int row;
+        int col;
 
-        Pair (TreeNode node, int col, int row) {
+        Pair (TreeNode node, int row, int col) {
             this.node = node;
-            this.col = col;
             this.row = row;
+            this.col = col;
         }
     }
 }
