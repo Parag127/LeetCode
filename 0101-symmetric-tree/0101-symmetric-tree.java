@@ -15,14 +15,14 @@
  */
 class Solution {
     public boolean isSymmetric(TreeNode root) {
-        if (root == null) return true;
-        return sameTree(root.left, root.right);
+        return compare(root.left, root.right);
     }
 
-    public boolean sameTree(TreeNode p, TreeNode q) {
+    public boolean compare(TreeNode p, TreeNode q) {
         if (p == null && q == null) return true;
-        if (p == null || q == null) return false;
 
-        return (p.val == q.val) && sameTree(p.left, q.right) && sameTree(p.right, q.left);
+        if ((p == null && q != null) || (p != null && q == null)) return false;
+        
+        return (p.val == q.val) && (compare(p.left, q.right)) && (compare(p.right, q.left));
     }
 }
