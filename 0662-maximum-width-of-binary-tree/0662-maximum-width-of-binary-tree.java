@@ -18,44 +18,42 @@ class Solution {
         if (root == null) return 0;
 
         Queue<Pair> q = new LinkedList<>();
-        q.offer(new Pair (root, 0));
+        q.offer(new Pair(root, 0));
+        
+        int max_width = Integer.MIN_VALUE;
 
-        int ans = 0;
-
-        while(!q.isEmpty()) {
-            int min = q.peek().num;
-            int first = 0;
-            int last = 0;
-
+        while (!q.isEmpty()) {
+            int min = q.peek().idx;
             int size = q.size();
+            int max = 0;
+
             for (int i = 0; i < size; i++) {
-                int curr = q.peek().num - min;
+                Pair p = q.poll();
 
-                if (i == 0) first = curr;
-                if (i == size - 1) last = curr;
-                
-                TreeNode temp = q.poll().node;
+                max = p.idx;
 
-                if (temp.left != null) {
-                    q.offer(new Pair(temp.left, curr * 2 + 1));
+                if (p.node.left != null) {
+                    q.offer(new Pair (p.node.left, 2 * p.idx + 1));
                 }
 
-                if (temp.right != null) {
-                    q.offer(new Pair(temp.right, curr * 2 + 2));
+                if (p.node.right != null) {
+                    q.offer(new Pair(p.node.right, 2 * p.idx + 2));
                 }
             }
-            ans = Math.max(ans, last - first + 1);
+
+            max_width = Math.max(max_width, max - min + 1);
         }
-        return ans;
+
+        return max_width;
     }
 
     class Pair {
         TreeNode node;
-        int num;
+        int idx;
 
-        Pair (TreeNode node, int num) {
+        Pair (TreeNode node, int idx) {
             this.node = node;
-            this.num = num;
+            this.idx = idx;
         }
     }
 }
