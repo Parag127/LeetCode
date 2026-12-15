@@ -9,7 +9,8 @@
  */
 class Solution {
     
-    public void markParent(TreeNode root, Map<TreeNode, TreeNode> parent_track) {
+
+    public void markParent(TreeNode root, HashMap<TreeNode, TreeNode> parent_track) {
         Queue<TreeNode> q = new LinkedList<>();
         q.offer(root);
 
@@ -27,50 +28,46 @@ class Solution {
             }
         }
     }
-    
+
     public List<Integer> distanceK(TreeNode root, TreeNode target, int k) {
-        Map<TreeNode, TreeNode> parent_track = new HashMap<>();
+        HashMap<TreeNode, TreeNode> parent_track = new HashMap<>();
         markParent(root, parent_track);
 
         Map<TreeNode, Boolean> visited = new HashMap<>();
         visited.put(target, true);
 
+        int level = 0;
+
         Queue<TreeNode> q = new LinkedList<>();
         q.offer(target);
 
-        int level = 0;
-
-        while (!q.isEmpty())  {
-
+        while (!q.isEmpty()) {
             if (level == k) break;
             level++;
-            
+
             int size = q.size();
-
             for (int i = 0; i < size; i++) {
-
                 TreeNode curr = q.poll();
 
                 if (curr.left != null && visited.get(curr.left) == null) {
-                    q.offer(curr.left);
                     visited.put(curr.left, true);
+                    q.offer(curr.left);
                 }
 
                 if (curr.right != null && visited.get(curr.right) == null) {
-                    q.offer(curr.right);
                     visited.put(curr.right, true);
+                    q.offer(curr.right);
                 }
 
                 if (parent_track.get(curr) != null && visited.get(parent_track.get(curr)) == null) {
-                    q.offer(parent_track.get(curr));
                     visited.put(parent_track.get(curr), true);
+                    q.offer(parent_track.get(curr));
                 }
             }
         }
 
         List<Integer> list = new ArrayList<>();
-
-        while (!q.isEmpty()) {
+        while(!q.isEmpty()) {
             list.add(q.poll().val);
         }
 
