@@ -14,17 +14,23 @@
  * }
  */
 class Solution {
-
-    TreeNode[] prev = new TreeNode[1];
     public void flatten(TreeNode root) {
-        
-        if (root == null) return;
-        flatten(root.right);
-        flatten(root.left);
+        TreeNode curr = root;
 
-        root.right = prev[0];
-        root.left = null;
+        while (curr != null) {
+            
+            if (curr.left != null) {
+                TreeNode prev = curr.left;
 
-        prev[0] = root;
+                while (prev.right != null) {
+                    prev = prev.right;
+                }
+
+                prev.right = curr.right;
+                curr.right = curr.left;
+                curr.left = null;
+            }
+            curr = curr.right;
+        }
     }
 }
